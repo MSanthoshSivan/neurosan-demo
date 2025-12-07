@@ -1,0 +1,29 @@
+{
+    # Metadata describing this agent network
+    "metadata": {
+        "description": "A simple greeting agent",
+        "tags": ["tutorial", "hello_world"]
+    },
+    
+    # Default LLM configuration for all agents
+    "llm_config": {
+        "model_name": "azure-gpt-41",
+        "temperature": 0.7
+    },
+    
+    # List of agents in the network
+    "tools": [
+        {
+            # The first agent is the "Front Man" - handles all client interactions
+            "name": "greeter",
+            
+            # Function describes what this agent does
+            "function": {
+                "description": "A friendly agent that greets users and answers simple questions."
+            },
+            
+            # Instructions tell the LLM how to behave
+            "instructions": "You are a helpful and friendly assistant. Greet the user warmly and answer their questions concisely."
+        }
+    ]
+}
