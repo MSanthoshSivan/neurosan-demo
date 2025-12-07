@@ -1,0 +1,9 @@
+{
+    "date_agent.hocon": true
+    
+    # The boolean value true means the agent should be served and publicly listed. You can also use a dictionary format for more control:
+    "my_first_agent.hocon": {
+        "serve": true,   # Whether to serve this agent
+        "public": true   # Whether to list in Concierge service
+    }
+}

@@ -1,0 +1,84 @@
+{
+    # Azure models
+    "gpt-4.1-2025-04-14": {
+        "class": "openai",
+        "model_info_url": "https://platform.openai.com/docs/models/gpt-4.1",
+        "modalities": {
+            "input": [ "text", "image" ],
+            "output": [ "text" ],
+        },
+        "capabilities": [ "tools" ],
+        "context_window_size": 1047576,
+        "max_output_tokens": 32768,
+        "knowledge_cutoff": "05/31/2024",
+    },
+
+    # azure models
+    "azure-gpt-41": {
+        "class": "azure-openai",
+        "use_model_name": "gpt-4.1-2025-04-14",
+        "model_info_url": "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/models?tabs=global-standard%2Cstandard-chat-completions#gpt-4-and-gpt-4-turbo-models"
+    },
+
+    # These are data for each LLM class, so they don't have to be repeated for each
+    # LLM info entry above.
+    "classes": {
+        "azure-openai": {
+            "extends": "openai",
+            "args": {
+                # Note that we can only supply arguments that are "Just Data" in nature.
+                # See https://python.langchain.com/api_reference/openai/chat_models/langchain_openai.chat_models.azure.AzureChatOpenAI.html
+                "azure_endpoint": null,
+                "deployment_name": null,
+                "openai_api_version": null,
+                "openai_api_type": "azure",
+
+                # AD here means "ActiveDirectory"
+                "azure_ad_token": null,
+                "model_version": "",
+                # streaming is always on. Without it token counting will not work.
+                # n is always 1.  neuro-san will only ever consider a single chat completion.
+
+                # If you really need more parameters, you will likely have to create your own LlmFactory.
+            }
+        }
+    }
+
+    # This is the default config used if no llm_config is present at all in
+    # an agent network hocon file.  It is also used as a basis on top of which
+    # incomplete llm_configs are overlayed.
+    "default_config":{
+
+        "model_name": "gpt-4o",             # The string name of the default model to use.
+
+        "temperature": 0.7,                 # The default LLM temperature (randomness) to use.
+                                            # Values are floats between 0.0 (least random) to
+                                            # 1.0 (most random).
+
+        "prompt_token_fraction": 1.0,       # The fraction of total tokens (not necessarily words
+                                            # or letters) to use for a prompt. Each model_name
+                                            # has a documented number of max_tokens it can handle
+                                            # which is a total count of message + response tokens
+                                            # which goes into the calculation involved in
+                                            # get_max_prompt_tokens().
+                                            # By default the value is 1.0.
+
+        "max_tokens": null,                 # The maximum number of tokens to use in
+                                            # computing prompt tokens. By default this comes from
+                                            # the model description in this class.
+
+        # The following are more agent-level control as opposed to LLM control above.
+
+        "verbose": false,                   # Default is boolean false for quiet server operation.
+                                            # When True, responses from ChatEngine are logged to stdout.
+                                            # Can be "extra" to engage even more verbose logging from agent level.
+
+        "max_iterations": 20,               # Agent control for how many iterations are done.
+                                            # People often want to increase this when there are timeouts
+                                            # and other retry-able errors due to bad network weather,
+                                            # but this is a decent default set by langchain.
+
+        "max_execution_seconds": 120,       # Amount of time an agent should keep trying in retry
+                                            # situations before giving up.
+    },
+}

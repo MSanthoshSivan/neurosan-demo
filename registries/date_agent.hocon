@@ -1,0 +1,30 @@
+{
+    "metadata": {
+        "description": "Agent that provides current date and time",
+        "tags": ["tutorial", "tools", "datetime"]
+    },
+    
+    "llm_config": {
+        "model_name": "azure-gpt-41",
+        "temperature": 0.7
+    },
+    
+    "tools": [
+        {
+            "name": "date_assistant",
+            "function": {
+                "description": "Provides current date and time information."
+            },
+            "instructions": "You help users get the current date and time. Use your date_tool when needed.",
+            
+            # List of tools this agent can use
+            "tools": ["date_tool"]
+        },
+        {
+            "name": "date_tool",
+            
+            # CodedTool class reference
+            "class": "date_agent.date_time.DateTime"
+        }
+    ]
+}
